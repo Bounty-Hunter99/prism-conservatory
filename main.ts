@@ -8,8 +8,8 @@
 // (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
 // in screenshots/ (the first by name is the cover) and run it.
 //
-// Emberwick Bakery v3 entrypoint: hands in the dense twin-picture bakery
-// spot-the-difference game (3 scenes x 9 differences, combo, hints) from game/.
+// Velvet Menagerie v4 entrypoint: hands in the midnight-zoo twin-picture
+// spot-the-difference game (12 enclosures x 9 = 108 differences, combo, hints, map) from game/.
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts

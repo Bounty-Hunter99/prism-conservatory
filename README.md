@@ -1,28 +1,35 @@
-# Emberwick Bakery — Spot the Difference
+# Velvet Menagerie — Spot the Difference
 
 [![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Bounty-Hunter99/prism-conservatory/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Bounty-Hunter99/prism-conservatory/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-A complete spot-the-difference game in vanilla JavaScript + Canvas: two dense,
-near-identical bakery pictures side by side, 9 differences per scene, green
-rings with check badges on every find, and a big counter of how many are LEFT.
-No build step, no network, no assets: every scene, character and sound is
-drawn or synthesized in code.
+The keeper swapped the animals at midnight. A complete spot-the-difference
+game in vanilla JavaScript + Canvas: two dense, near-identical midnight-zoo
+pictures side by side, 9 differences per enclosure, gold numbered rings with
+check badges on every find, and a big counter of how many are LEFT. No build
+step, no network, no assets: every scene, animal and sound is drawn or
+synthesized in code.
 
 ## What's inside
 
-- **3 hand-drawn scenes**: Morning Bakery, Berry Bookshop, Night Tea House —
-  a baker with a tray of loaves, a scarf-wearing cat, cake stand, clock,
-  hanging sign, bunting, shelves of jars and books in every twin picture.
-- **Readable differences**: sun turned to moon, sign flipped to CLOSED, clock
-  jumped 3 hours, lamp repainted, hair bow vanished, cherry gone, cat scarf
-  recolored, teapot repainted, bunting flag missing.
-- **Systems that price every click**: combo multiplier, accuracy %, 3-minute
-  clock, wrong clicks cost 5 seconds and reset the combo, hints cost 100
+- **12 enclosures, 108 differences, 4 nights**: Fox Hollow, Owl Aviary,
+  Peacock Court, Lantern Lane and 8 more, each with its own palette, gate
+  sign and chapter tab; a level map stamps every solved enclosure with stars.
+- **A dense twin scene**: a scarf-wearing fox, a hatted owl on a branch, a
+  peacock fan, a black cat, crescent moon, clock tower, hanging lanterns and
+  bird cage, telescope, castle silhouette, bunting, shelves of jars and
+  books, mushrooms and a brass key on a cushion.
+- **Readable differences**: crescent moon flipped, gate sign turned to
+  CLOSED, lantern repainted violet, tower clock jumped 3 hours, owl lost its
+  tiny hat, fox scarf turned teal, peacock lost an eye-feather, mushrooms
+  turned blue, brass key vanished.
+- **Systems that price every click**: combo streak, accuracy %, 3-minute
+  clock, wrong clicks cost 5 seconds and reset the streak, hints cost 100
   points, fair tapping (edge taps count, re-tapping a found diff is never a
   mistake), sparkle bursts, time bonus and a 3-star finish.
 - Keyboard crosshair (arrows + Enter) plays the whole game without a mouse;
-  pause (P), restart (R), next scene (N), mute (M), synthesized sound.
+  pause (P), restart (R), next enclosure (N), map (M), mute (0), synthesized
+  sound.
 
 Open `game/index.html` in a desktop browser, or `node serve.ts`.
