@@ -13,8 +13,10 @@ synthesized in code.
 
 ## What's inside
 
-- **12 enclosures, 108 differences, 4 nights**: Fox Hollow, Owl Aviary,
-  Peacock Court, Lantern Lane and 8 more, each with its own palette, gate
+- **24 enclosures, 216 differences, 6 nights**: Fox Hollow, Owl Aviary,
+  Peacock Court, Giraffe Grove, Panda Pagoda and 19 more, each with a
+  resident giant (giraffe, elephant, panda, tiger, zebra, flamingos),
+  a lit ferris wheel and string lights, each with its own palette, gate
   sign and chapter tab; a level map stamps every solved enclosure with stars.
 - **A dense twin scene**: a scarf-wearing fox, a hatted owl on a branch, a
   peacock fan, a black cat, crescent moon, clock tower, hanging lanterns and

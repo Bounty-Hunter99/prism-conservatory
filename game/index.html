@@ -15,14 +15,14 @@
 <script>
 'use strict';
 /* Velvet Menagerie: a midnight zoo where the keeper swapped nine things in
-   every enclosure. Twelve enclosures over four nights, 108 differences in
+   every enclosure. Twenty-four enclosures over six nights, 216 differences in
    all. Everything — animals, lanterns, sound — is drawn or synthesized here;
    there are no assets and no network requests. */
 const cv = document.getElementById('stage');
 const ctx = cv.getContext('2d');
 const W = 1280, H = 720;
 const SCENE_W = 620, SCENE_H = 483;              // one twin picture, scene units
-const PANEL = { y: 112, w: 562, h: 438, ax: 18, bx: 700 };
+const PANEL = { y: 106, w: 562, h: 446, ax: 18, bx: 700 };
 const SCALE = PANEL.w / SCENE_W;
 
 /* The nine swaps, in scene units. Every enclosure re-stages the same nine
@@ -52,6 +52,18 @@ const ENCLOSURES = [
   {name:'Bunting Bazaar',night:4,sky:'#30143a',sky2:'#70305e',hill:'#1a3d24',accent:'#ffd23a',roof:'#7a2a3a'},
   {name:'Jar Library',night:4,sky:'#20143e',sky2:'#4e3066',hill:'#17382a',accent:'#7ae0a8',roof:'#6e4a1e'},
   {name:'Keykeeper Lodge',night:4,sky:'#0e1c3e',sky2:'#2e4470',hill:'#15362c',accent:'#f5c542',roof:'#5e2a2a'},
+  {name:'Giraffe Grove',night:5,sky:'#2a1440',sky2:'#5e2a5e',hill:'#173d2e',accent:'#ffb84d',roof:'#6e2a3a'},
+  {name:'Elephant Yard',night:5,sky:'#0e2040',sky2:'#2c4470',hill:'#14332b',accent:'#8ac8ff',roof:'#3d2e6e'},
+  {name:'Panda Pagoda',night:5,sky:'#102e2a',sky2:'#1e5e4a',hill:'#0f4028',accent:'#7ae0a8',roof:'#7a2e2a'},
+  {name:'Tiger Terrace',night:5,sky:'#30102a',sky2:'#6e2440',hill:'#1c3a26',accent:'#ff9a5c',roof:'#5e2a5e'},
+  {name:'Zebra Crossing',night:6,sky:'#141438',sky2:'#3a2a6e',hill:'#153526',accent:'#e8dcff',roof:'#2a3a6e'},
+  {name:'Hippo Hollow',night:6,sky:'#0a2a3e',sky2:'#14586b',hill:'#123c2a',accent:'#2fd4c4',roof:'#6e4a1e'},
+  {name:'Flamingo Falls',night:6,sky:'#2e1030',sky2:'#70305e',hill:'#1a3d24',accent:'#e86ab0',roof:'#7a2a3a'},
+  {name:'Penguin Pier',night:6,sky:'#0a1838',sky2:'#24306e',hill:'#14302e',accent:'#c8e8ff',roof:'#3a2a6e'},
+  {name:'Koala Canopy',night:6,sky:'#122e1e',sky2:'#2a5e3a',hill:'#0f4028',accent:'#a8e08a',roof:'#5e3a1e'},
+  {name:'Lion Lookout',night:6,sky:'#2a1a10',sky2:'#6e3a1e',hill:'#17382a',accent:'#f5c542',roof:'#7a2e2a'},
+  {name:'Meerkat Mound',night:6,sky:'#20143e',sky2:'#4e3066',hill:'#17382a',accent:'#ffd23a',roof:'#6e2440'},
+  {name:'Grand Menagerie',night:6,sky:'#1c0f38',sky2:'#47206e',hill:'#153526',accent:'#f5d98a',roof:'#8a3a2a'},
 ];
 
 /* ---------------- state ---------------- */
@@ -344,6 +356,105 @@ function drawScene(variant) {
     circle(-24, 0, 4, '#fff3c0'); ctx.restore();
   }
 
+  /* ferris wheel turning behind the clock tower, cabins lit */
+  ctx.save(); ctx.translate(566, 150); ctx.globalAlpha = .92;
+  ctx.beginPath(); ctx.arc(0, 0, 92, 0, 7); ctx.strokeStyle = 'rgba(245,217,138,.75)'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 74, 0, 7); ctx.strokeStyle = 'rgba(245,217,138,.4)'; ctx.lineWidth = 3; ctx.stroke();
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5 + S.enc * .3, cx = Math.cos(a) * 92, cy = Math.sin(a) * 92;
+    line(0, 0, cx, cy, 'rgba(245,217,138,.55)', 3);
+    rr(cx - 13, cy - 4, 26, 22, 7, bunt[i % bunt.length]);
+    poly([[cx - 15, cy - 4], [cx, cy - 17], [cx + 15, cy - 4]], '#2c1a52');
+    circle(cx, cy + 7, 4, '#fff3d8');
+  }
+  circle(0, 0, 13, '#f5c542'); circle(0, 0, 6, '#7a4a08');
+  line(0, 0, -52, 150, 'rgba(200,168,77,.8)', 7); line(0, 0, 52, 150, 'rgba(200,168,77,.8)', 7);
+  ctx.restore();
+
+  /* string lights sagging between the gate posts */
+  for (let s = 0; s < 3; s++) {
+    const y0 = 238 + s * 44;
+    ctx.beginPath(); ctx.moveTo(-4, y0); ctx.quadraticCurveTo(310, y0 + 58, 624, y0 - 10);
+    ctx.strokeStyle = 'rgba(240,220,180,.5)'; ctx.lineWidth = 2; ctx.stroke();
+    for (let i = 0; i < 17; i++) {
+      const t = (i + .5) / 17, x = t * SCENE_W;
+      const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + 58) + t * t * (y0 - 10);
+      circle(x, y + 7, 9, 'rgba(255,220,140,.18)');
+      circle(x, y + 7, 4.2, bunt[(i + s * 2) % bunt.length]);
+    }
+  }
+
+  /* the resident giant: a different beast looms in every enclosure */
+  giant(S.enc % 6, e.accent);
+  function giant(kind, accent) {
+    ctx.save(); ctx.translate(548, 452); ctx.globalAlpha = .96;
+    ellipse(0, 26, 62, 12, 'rgba(0,0,0,.35)');
+    if (kind === 0) {                                    // giraffe
+      rr(-14, -128, 30, 118, 14, '#e8a13a');
+      for (let i = 0; i < 7; i++) circle(-6 + (i % 3) * 10, -112 + i * 16, 6, '#8a4a16');
+      ellipse(16, -140, 30, 19, '#f0b04a', -.25); ellipse(40, -132, 15, 11, '#f7d9a0');
+      circle(24, -146, 4, '#1c1428'); circle(44, -134, 2.6, '#5e3a16');
+      line(2, -156, -2, -176, '#8a4a16', 5); circle(-2, -179, 6, '#5e2a10');
+      line(16, -158, 16, -178, '#8a4a16', 5); circle(16, -181, 6, '#5e2a10');
+      poly([[-16, -150], [-30, -166], [-4, -160]], '#e8a13a');
+      rr(-52, -34, 104, 52, 24, '#e8a13a');
+      for (let i = 0; i < 6; i++) circle(-38 + i * 16, -12 + (i % 2) * 16, 7, '#8a4a16');
+    } else if (kind === 1) {                             // elephant
+      ellipse(0, -46, 62, 48, '#8a94b8'); circle(48, -78, 36, '#9aa4c8');
+      ellipse(30, -76, 26, 32, '#6e78a0', .3); ellipse(30, -76, 17, 23, '#c8a8c0', .3);
+      ctx.beginPath(); ctx.arc(78, -62, 30, -.6, 1.9); ctx.strokeStyle = '#9aa4c8'; ctx.lineWidth = 17; ctx.stroke();
+      circle(56, -88, 4.5, '#141828'); poly([[66, -58], [92, -46], [64, -44]], '#f5ead0');
+      rr(-44, -16, 20, 42, 8, '#7a84a8'); rr(18, -16, 20, 42, 8, '#7a84a8');
+      rr(-30, -102, 62, 26, 8, accent); circle(0, -89, 7, '#f5c542');
+    } else if (kind === 2) {                             // panda
+      ellipse(0, -40, 52, 46, '#f2ede2'); ellipse(0, -34, 34, 34, '#e2dcc8');
+      circle(0, -104, 38, '#f7f2e6'); circle(-32, -134, 15, '#1c1a24'); circle(32, -134, 15, '#1c1a24');
+      ellipse(-15, -108, 10, 13, '#1c1a24', .5); ellipse(15, -108, 10, 13, '#1c1a24', -.5);
+      circle(-14, -107, 3.6, '#fff'); circle(14, -107, 3.6, '#fff');
+      ellipse(0, -92, 7, 5, '#1c1a24'); ellipse(-46, -52, 15, 30, '#1c1a24', .5); ellipse(46, -52, 15, 30, '#1c1a24', -.5);
+      line(34, -66, 58, -104, '#2a7a3a', 6);
+      for (let i = 0; i < 4; i++) ellipse(52 + i * 7, -100 - i * 9, 13, 5, '#3a9a4a', -.7);
+    } else if (kind === 3) {                             // tiger
+      ellipse(0, -42, 58, 42, '#e07a24'); circle(46, -84, 34, '#f08a30');
+      poly([[22, -108], [26, -132], [42, -112]], '#e07a24'); poly([[58, -112], [72, -132], [76, -106]], '#e07a24');
+      ellipse(56, -72, 19, 14, '#f7e3c0'); circle(40, -90, 4.5, '#1c1428'); circle(64, -90, 4.5, '#1c1428');
+      poly([[50, -80], [60, -80], [55, -74]], '#c22a4a');
+      for (let i = 0; i < 6; i++) { ctx.save(); ctx.translate(-44 + i * 17, -66); ctx.rotate(.35); rr(-3, 0, 7, 34, 3, '#2c1a10'); ctx.restore(); }
+      ctx.beginPath(); ctx.arc(-62, -30, 30, 2.4, 5.2); ctx.strokeStyle = '#e07a24'; ctx.lineWidth = 13; ctx.stroke();
+      rr(-40, -14, 19, 40, 8, '#c85a16'); rr(22, -14, 19, 40, 8, '#c85a16');
+    } else if (kind === 4) {                             // zebra
+      ellipse(0, -48, 58, 40, '#f0ece2'); rr(30, -128, 27, 76, 13, '#f0ece2');
+      ellipse(66, -128, 30, 18, '#f7f2e6', -.2); ellipse(90, -120, 14, 10, '#3a3644');
+      circle(62, -136, 4, '#14121c');
+      for (let i = 0; i < 7; i++) { ctx.save(); ctx.translate(-46 + i * 16, -78); ctx.rotate(.3); rr(-3, 0, 8, 56, 3, '#26222e'); ctx.restore(); }
+      for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(36 + i * 6, -122 + i * 18); ctx.rotate(-.2); rr(-3, 0, 30, 7, 3, '#26222e'); ctx.restore(); }
+      poly([[34, -140], [26, -162], [46, -148]], '#26222e');
+      rr(-42, -16, 17, 42, 7, '#e2dcc8'); rr(24, -16, 17, 42, 7, '#e2dcc8');
+    } else {                                             // flamingo pair
+      for (const dx of [-26, 30]) {
+        ellipse(dx, -66, 34, 25, '#f08ab0', -.2); ellipse(dx - 6, -70, 22, 16, '#e86a9a', -.4);
+        ctx.beginPath(); ctx.arc(dx + 30, -104, 26, 2.6, 5.6); ctx.strokeStyle = '#f08ab0'; ctx.lineWidth = 11; ctx.stroke();
+        circle(dx + 48, -124, 12, '#f7a8c0'); poly([[58 + dx, -126], [76 + dx, -116], [57 + dx, -114]], '#2c1a24');
+        circle(dx + 50, -127, 2.8, '#14101c');
+        line(dx - 4, -44, dx - 4, 24, '#e86a9a', 5); line(dx + 10, -44, dx + 22, -14, '#e86a9a', 5);
+        line(dx + 22, -14, dx + 12, 8, '#e86a9a', 5);
+      }
+      ellipse(2, 28, 76, 10, 'rgba(60,160,200,.5)');
+    }
+    ctx.restore();
+  }
+
+  /* foreground foliage silhouettes framing both twins */
+  ctx.fillStyle = 'rgba(6,20,14,.92)';
+  for (let i = 0; i < 15; i++) {
+    const x = i * 44 - 12, h = 34 + ((i * 37 + S.enc * 13) % 40);
+    ellipse(x, 492, 30, h, 'rgba(6,20,14,.92)');
+    ellipse(x + 16, 492 - h * .55, 17, 8, 'rgba(10,34,22,.9)', -.7);
+  }
+  const vg = ctx.createRadialGradient(310, 230, 240, 310, 240, 470);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,2,12,.42)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, SCENE_W, SCENE_H);
+
   /* flowers, grass, fireflies — identical in both twins */
   const fr = rng(S.enc + 40);
   for (let i = 0; i < 46; i++) {
@@ -402,7 +513,7 @@ function drawPanel(px, variant, label) {
 
 function drawHeader() {
   text('VELVET MENAGERIE', 24, 30, 31, '#f5d98a', 'left');
-  text('spot the difference · 12 enclosures · 108 differences · 4 nights', 26, 55, 14.5, '#b8a8d8', 'left', 'normal');
+  text('spot the difference · 24 enclosures · 216 differences · 6 nights', 26, 55, 14.5, '#b8a8d8', 'left', 'normal');
   const stats = [
     ['SCORE', String(S.score)], ['COMBO', 'x' + S.combo],
     ['TIME', Math.floor(Math.max(0, S.timeLeft) / 60) + ':' + String(Math.floor(Math.max(0, S.timeLeft) % 60)).padStart(2, '0')],
@@ -417,11 +528,11 @@ function drawHeader() {
 
 function drawTabs() {
   ENCLOSURES.forEach((e, i) => {
-    const x = 18 + i * 104.5, active = i === S.enc, done = S.progress[i];
-    rr(x, 68, 98, 36, 9, active ? '#f5c542' : '#241747');
-    text((i + 1) + ' · N' + e.night, x + 49, 79, 11.5, active ? '#5e3e08' : '#9a86c8');
-    text(e.name.split(' ')[0].toUpperCase() + (done ? ' ★' : ''), x + 49, 95, 13.5, active ? '#3a2408' : '#e8dcff');
-    regions.push({ x, y: 68, w: 98, h: 36, act: () => { sfx.click(); loadEnclosure(i, true); } });
+    const x = 18 + i * 51.8, active = i === S.enc, done = S.progress[i];
+    rr(x, 68, 47, 32, 8, active ? '#f5c542' : '#241747');
+    text(String(i + 1), x + 23.5, 80, 15, active ? '#3a2408' : '#e8dcff');
+    text(done ? '★' : 'N' + e.night, x + 23.5, 94, 10, active ? '#5e3e08' : '#9a86c8');
+    regions.push({ x, y: 68, w: 47, h: 32, act: () => { sfx.click(); loadEnclosure(i, true); } });
   });
 }
 
@@ -475,31 +586,31 @@ function drawButtons() {
 function drawMap() {
   ctx.fillStyle = '#120a26'; ctx.fillRect(0, 0, W, H);
   text('VELVET MENAGERIE — LEVEL MAP', 640, 46, 34, '#f5d98a');
-  text('12 enclosures · 108 differences · 4 nights — pick a gate', 640, 80, 17, '#b8a8d8', 'center', 'normal');
-  for (let night = 0; night < 4; night++) {
-    text('NIGHT ' + (night + 1), 70, 150 + night * 138, 19, '#9a86c8', 'left');
-    for (let k = 0; k < 3; k++) {
-      const i = night * 3 + k, e = ENCLOSURES[i];
-      const x = 210 + k * 352, y = 104 + night * 138;
+  text('24 enclosures · 216 differences · 6 nights — pick a gate', 640, 80, 17, '#b8a8d8', 'center', 'normal');
+  for (let night = 0; night < 6; night++) {
+    text('NIGHT ' + (night + 1), 44, 138 + night * 88, 17, '#9a86c8', 'left');
+    for (let k = 0; k < 4; k++) {
+      const i = night * 4 + k, e = ENCLOSURES[i];
+      const x = 150 + k * 282, y = 102 + night * 88;
       const g = ctx.createLinearGradient(x, y, x, y + 116);
       g.addColorStop(0, e.sky2); g.addColorStop(1, e.sky);
-      rr(x, y, 330, 116, 14, g);
-      ctx.beginPath(); ctx.roundRect(x, y, 330, 116, 14);
+      rr(x, y, 268, 78, 12, g);
+      ctx.beginPath(); ctx.roundRect(x, y, 268, 78, 12);
       ctx.strokeStyle = i === S.enc ? '#f5c542' : e.accent; ctx.lineWidth = i === S.enc ? 4 : 2; ctx.stroke();
-      circle(x + 46, y + 38, 17, '#f7e8b0'); circle(x + 56, y + 32, 15, e.sky2);
-      text(String(i + 1), x + 46, y + 84, 26, e.accent);
-      text(e.name, x + 82, y + 36, 24, '#fff3d8', 'left');
-      text('9 differences · 3:00 · hint -100', x + 82, y + 66, 15, '#c8b8e8', 'left', 'normal');
+      circle(x + 34, y + 28, 14, '#f7e8b0'); circle(x + 43, y + 23, 12, e.sky2);
+      text(String(i + 1), x + 34, y + 60, 22, e.accent);
+      text(e.name, x + 62, y + 26, 20, '#fff3d8', 'left');
+      text('9 differences · 3:00 · hint -100', x + 62, y + 50, 13.5, '#c8b8e8', 'left', 'normal');
       const done = S.progress[i];
       if (done) {
-        text('★★★'.slice(0, done) + '☆☆☆'.slice(0, 3 - done), x + 82, y + 94, 20, '#f5c542', 'left');
-        ctx.save(); ctx.translate(x + 252, y + 84); ctx.rotate(-.22);
+        text('★★★'.slice(0, done) + '☆☆☆'.slice(0, 3 - done), x + 62, y + 68, 17, '#f5c542', 'left');
+        ctx.save(); ctx.translate(x + 196, y + 58); ctx.rotate(-.22);
         rr(-64, -17, 128, 34, 6, 'rgba(20,60,36,.85)');
         ctx.beginPath(); ctx.roundRect(-64, -17, 128, 34, 6);
         ctx.strokeStyle = '#7ae08a'; ctx.lineWidth = 3; ctx.stroke();
         text('SOLVED ✓', 0, 1, 19, '#a8f0c0'); ctx.restore();
-      } else text('not stamped yet', x + 82, y + 94, 15, '#7768a0', 'left', 'italic');
-      regions.push({ x, y, w: 330, h: 116, act: () => { sfx.click(); loadEnclosure(i, true); } });
+      } else text('not stamped yet', x + 62, y + 68, 13.5, '#7768a0', 'left', 'italic');
+      regions.push({ x, y, w: 268, h: 78, act: () => { sfx.click(); loadEnclosure(i, true); } });
     }
   }
   rr(540, 668, 200, 38, 10, '#2c1a52'); text('◂ BACK TO GAME', 640, 688, 16, '#f5d98a');
@@ -655,7 +766,7 @@ if (shot === 'aviary') { loadEnclosure(1, true); stage(2, 620, 4, 151); }
 else if (shot === 'court') { loadEnclosure(2, true); stage(6, 1780, 6, 118); }
 else if (shot === 'map') {
   loadEnclosure(2, true); S.progress = { 0: 3, 1: 2, 2: 3, 3: 1, 5: 2 }; S.view = 'map';
-} else if (shot === 'cover') { loadEnclosure(0, true); stage(4, 1325, 4, 142); }
+} else if (shot === 'cover') { loadEnclosure(12, true); stage(4, 1325, 4, 142); }
 else loadEnclosure(0, false);
 requestAnimationFrame(frame);
 </script>
