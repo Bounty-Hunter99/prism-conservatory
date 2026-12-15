@@ -1,10 +1,10 @@
-# Prism Conservatory — Spot the Difference
+# Prism Casebook — Spot the Difference
 
 [![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Bounty-Hunter99/prism-conservatory/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Bounty-Hunter99/prism-conservatory/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-A complete spot-the-difference game in vanilla JavaScript + Canvas. No build
+A complete spot-the-difference casebook game: 5 cases on a level map with stamps and 1-3 stars, daily streak, collection fragments, difficulty 5/7/9, relax/timed modes, synchronized zoom on both twins, fair tapping (edge taps count, re-tapping a found diff is never a mistake), and sparkle bursts when a difference is found in vanilla JavaScript + Canvas. No build
 step, no network, no assets: every scene, sprite and sound is drawn or
 synthesized in code.
 

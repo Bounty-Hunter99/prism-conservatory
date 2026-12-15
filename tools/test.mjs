@@ -8,7 +8,7 @@ for(const d of diffs){ok(+d[2]>30&&+d[2]<566&&+d[3]>30&&+d[3]<490,'diff in panel
 for(let i=0;i<diffs.length;i++)for(let j=i+1;j<diffs.length;j++)
   ok(Math.hypot(diffs[i][2]-diffs[j][2],diffs[i][3]-diffs[j][3])>70,'diffs separated '+i+'/'+j);
 ok((html.match(/\{name:'/g)||[]).length===5,'5 scenes');
-for(const f of ['LEFT','combo','useHint','lens','accuracy','still hiding','TWIN A','TWIN B','SCENE COMPLETE','keydown','AudioContext','minus 5 seconds'])
+for(const f of ['LEFT','combo','useHint','lens','accuracy','still hiding','TWIN A','TWIN B','CASE SOLVED','CASEBOOK MAP','SYNC ZOOM','DAY STREAK','COLLECTION','fair tap','diffCount','relax','particles','keydown','AudioContext','minus 5 seconds'])
   ok(html.toLowerCase().includes(f.toLowerCase()),'feature '+f);
 for(const s of ['1-cover.jpg','2-reef.jpg','3-market.jpg','4-win.jpg']){
   const p=new URL('../screenshots/'+s,import.meta.url);ok(fs.existsSync(p),'shot '+s);

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prism Conservatory — Spot the Difference</title>
+<title>Prism Casebook — Spot the Difference</title>
 <style>html,body{margin:0;background:#10182e;height:100%;display:grid;place-items:center}
 canvas{width:min(100vw,160vh);height:auto;display:block;cursor:crosshair}</style></head>
 <body><canvas id="c" width="1280" height="800"></canvas>
@@ -24,14 +24,17 @@ const DIFFS=[
  {id:'cat',x:438,y:402,r:44,label:'Cat lost its red bow'},
  {id:'teapot',x:252,y:432,r:40,label:'Teapot turned violet'},
  {id:'books',x:522,y:452,r:40,label:'Book stack swapped colour'}];
-let scene=0,found=new Set(),score=1450,combo=4,time=167,hints=3,misses=1,clicks=5,paused=false,won=false,lens=false,sound=true,toast='',hintId=null,hintT=0,shake=0,mouse={x:640,y:360},cross={x:300,y:300},last=performance.now(),flash=null;
+let scene=0,found=new Set(),score=1450,combo=4,time=167,hints=3,misses=1,clicks=5,paused=false,won=false,lens=true,sound=true,toast='',hintId=null,hintT=0,shake=0,mouse={x:430,y:330},cross={x:300,y:300},last=performance.now(),flash=null;
+let diffCount=9,relax=false,streak=7,stars=[3,2,1,0,0],fragments=3,particles=[];
+try{const today=new Date().toDateString(),lastDay=localStorage.getItem('prism-day');streak=+(localStorage.getItem('prism-streak')||0);if(lastDay!==today){const y=new Date(Date.now()-864e5).toDateString();streak=lastDay===y?streak+1:1;localStorage.setItem('prism-day',today);localStorage.setItem('prism-streak',streak);}}catch(e){}
+const active=()=>DIFFS.slice(0,diffCount);
 const q=new URLSearchParams(location.search),shot=q.get('shot');
 function preset(n,sc,sc2,cb,tm){scene=sc;found=new Set(DIFFS.slice(0,n).map(d=>d.id));score=sc2;combo=cb;time=tm;clicks=n+1;misses=1;}
-if(shot==='cover'){preset(4,0,1450,4,167);toast='Found: Lantern repainted teal  +300  ·  combo x4  —  5 still hiding';}
+if(shot==='cover'){preset(4,0,1450,4,167);streak=7;stars=[3,2,1,0,0];fragments=3;diffCount=9;lens=true;mouse={x:430,y:330};toast='Found: Lantern repainted teal  +300  ·  combo x4  —  5 still hiding';}
 else if(shot==='reef'){preset(3,2,975,3,142);toast='Found: Clock jumped 3 hours  +250  ·  combo x3  —  6 still hiding';}
 else if(shot==='market'){preset(5,4,1900,5,121);toast='Found: Butterfly vanished  +350  ·  combo x5  —  4 still hiding';}
 else if(shot==='win'){preset(9,1,3200,9,88);won=true;}
-else{score=0;combo=0;time=180;clicks=0;misses=0;toast='Click either picture where they differ — 9 differences hide in every scene';}
+else{score=0;combo=0;time=180;clicks=0;misses=0;lens=false;toast='Click either picture where they differ — 9 differences hide in every scene';}
 function rr(a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r);}
 function circ(a,b,r,c){x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill();}
 function ell(a,b,rx,ry,c,rot=0){x.fillStyle=c;x.beginPath();x.ellipse(a,b,rx,ry,rot,0,7);x.fill();}
@@ -126,19 +129,19 @@ function drawScene(ox,oy,variant,sc){
  rr(ox+14,oy+12,132,30,15);x.fillStyle=variant?'#e4572e':'#264653';x.fill();
  txt(variant?'TWIN B · altered':'TWIN A · original',ox+80,oy+28,13,'#fff','center',900);
 }
-function rings(ox){for(const d of DIFFS){if(!found.has(d.id))continue;
+function rings(ox){for(const d of active()){if(!found.has(d.id))continue;
   x.strokeStyle='#06d6a0';x.lineWidth=6;x.beginPath();x.arc(ox+d.x,PY+d.y,d.r*.82,0,7);x.stroke();
   x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(ox+d.x,PY+d.y,d.r*.82+5,0,7);x.stroke();
   circ(ox+d.x+d.r*.58,PY+d.y-d.r*.58,12,'#06d6a0');txt('✓',ox+d.x+d.r*.58,PY+d.y-d.r*.58+1,14,'#fff','center',900);}}
 function draw(){
  x.fillStyle='#10182e';x.fillRect(0,0,W,H);
  const grd=x.createLinearGradient(0,0,W,92);grd.addColorStop(0,'#173a4d');grd.addColorStop(1,'#264653');x.fillStyle=grd;x.fillRect(0,0,W,92);
- txt('PRISM CONSERVATORY',28,30,30,'#ffe8a3','left',900);
- txt(SCENES[scene].sub+' · click either twin',28,64,16,'#bfe3dd','left',700);
- const left=DIFFS.length-found.size;
+ txt('PRISM CASEBOOK',28,28,32,'#ffe8a3','left',900);rr(330,12,132,34,17);x.fillStyle='#e4572e';x.fill();txt('🔥 '+streak+'-DAY STREAK',396,30,14,'#fff','center',900);
+ txt('Case '+(scene+1)+' · '+SCENES[scene].name+' · '+(relax?'RELAX':'TIMED')+' · '+diffCount+' diffs',28,66,16,'#bfe3dd','left',700);
+ const left=diffCount-found.size;
  rr(492,12,296,68,18);x.fillStyle='#ffd60a';x.fill();x.strokeStyle='#fff';x.lineWidth=3;x.stroke();
  txt(left+' LEFT',640,38,42,'#7f1d1d','center',900);
- txt(found.size+' of '+DIFFS.length+' found',640,68,15,'#7f1d1d','center',800);
+ txt(found.size+' of '+diffCount+' found · '+(diffCount===5?'EASY':diffCount===7?'NORMAL':'HARD'),640,68,15,'#7f1d1d','center',800);
  const acc=clicks?Math.round((clicks-misses)/clicks*100):100;
  const stats=[['SCORE',score],['COMBO','x'+Math.max(1,combo)],['TIME',Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')],['ACCURACY',acc+'%']];
  stats.forEach((s,i)=>{const bx=816+i*112;rr(bx,14,102,64,14);x.fillStyle='rgba(255,255,255,.12)';x.fill();txt(s[0],bx+51,30,11,'#bfe3dd','center',800);txt(String(s[1]),bx+51,58,24,'#fff','center',900);});
@@ -151,25 +154,32 @@ function draw(){
  if(!shot){x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=2;x.beginPath();x.arc(cross.x,cross.y,16,0,7);x.stroke();
  x.beginPath();x.moveTo(cross.x-24,cross.y);x.lineTo(cross.x+24,cross.y);x.moveTo(cross.x,cross.y-24);x.lineTo(cross.x,cross.y+24);x.stroke();}
  // lens
- if(lens&&mouse.y>PY&&mouse.y<PY+PH){const side=mouse.x<640?0:1,lx=mouse.x-PX[side],ly=mouse.y-PY;
-  x.save();x.beginPath();x.arc(mouse.x,mouse.y,92,0,7);x.clip();x.fillStyle='#000';x.fillRect(mouse.x-92,mouse.y-92,184,184);
-  x.translate(mouse.x-lx*1.9,mouse.y-ly*1.9);x.scale(1.9,1.9);x.translate(-PX[side],-PY);drawScene(PX[side],PY,side,scene);x.restore();
-  x.strokeStyle='#ffd166';x.lineWidth=6;x.beginPath();x.arc(mouse.x,mouse.y,92,0,7);x.stroke();txt('LENS x1.9',mouse.x,mouse.y+108,13,'#ffd166','center',900);}
+ if(lens&&mouse.y>PY&&mouse.y<PY+PH){const side=mouse.x<640?0:1,lx=Math.max(0,Math.min(PW,mouse.x-PX[side])),ly=mouse.y-PY;
+  [0,1].forEach(sd=>{const cx=PX[sd]+lx,cy=PY+ly;x.save();x.beginPath();x.arc(cx,cy,74,0,7);x.clip();x.fillStyle='#000';x.fillRect(cx-74,cy-74,148,148);
+  x.translate(cx-lx*1.9,cy-ly*1.9);x.scale(1.9,1.9);x.translate(-PX[sd],-PY);drawScene(PX[sd],PY,sd,scene);x.restore();
+  x.strokeStyle='#ffd166';x.lineWidth=5;x.beginPath();x.arc(cx,cy,74,0,7);x.stroke();});
+  txt('SYNC ZOOM x1.9 · both twins',640,PY+PH-14,14,'#ffd166','center',900);}
+ // sparkle particles (found diff vanishes in a burst)
+ particles=particles.filter(pt=>pt.life>0);for(const pt of particles){pt.life-=.016;pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=.05;circ(pt.x,pt.y,3,'rgba(255,209,102,'+Math.max(0,pt.life)+')');}
+ if(shot==='cover'){for(let i=0;i<22;i++){const a=i*2.4;circ(466+Math.cos(a)*(34+i*2),PY+214+Math.sin(a)*(26+i),3,'#ffd166');}}
  // bottom panel
  rr(28,640,1224,142,18);x.fillStyle='#173a4d';x.fill();x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.stroke();
  txt('FOUND',48,662,13,'#8ecae6','left',900);
- DIFFS.forEach((d,i)=>{const cx=48+(i%5)*238,cy=688+Math.floor(i/5)*34;rr(cx,cy-13,226,27,13);
+ active().forEach((d,i)=>{const cx=48+(i%3)*238,cy=680+Math.floor(i/3)*25;rr(cx,cy-11,226,23,11);
   x.fillStyle=found.has(d.id)?'#14532d':'rgba(255,255,255,.08)';x.fill();
   txt(found.has(d.id)?'✓ '+d.label:'· still hiding…',cx+12,cy+1,13,found.has(d.id)?'#bbf7d0':'#94a3b8','left',700);});
+ // casebook level map + collection (meta-game)
+ txt('CASEBOOK MAP',800,662,13,'#8ecae6','left',900);txt('◆'.repeat(fragments)+'◇'.repeat(5-fragments)+' '+fragments+'/5',938,662,15,'#ffe8a3','left',900);
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.setLineDash([6,6]);x.beginPath();x.moveTo(830,694);x.lineTo(1180,694);x.stroke();x.setLineDash([]);
+ SCENES.forEach((sc2,i)=>{const nx=830+i*88;circ(nx,694,21,i===scene?'#ffd60a':stars[i]?'#06d6a0':'rgba(255,255,255,.18)');txt(String(i+1),nx,694,16,i===scene?'#7f1d1d':'#fff','center',900);txt(stars[i]?'★'.repeat(stars[i]):'☆☆☆',nx,724,13,'#ffd166','center',900);});
  rr(28,746,1224,38,12);x.fillStyle='#0b2536';x.fill();txt(toast,640,766,17,'#ffe8a3','center',800);
- const btns=[['HINT x'+hints+'  [H]','#f4b942'],[lens?'LENS ON [L]':'LENS [L]','#4cc9f0'],[paused?'RESUME [P]':'PAUSE [P]','#e0fbfc'],['RESTART [R]','#ef476f'],[sound?'SOUND ON':'SOUND OFF','#06d6a0']];
+ const btns=[['HINT x'+hints+'  [H]','#f4b942'],[lens?'ZOOM ON [L]':'ZOOM [L]','#4cc9f0'],[paused?'RESUME [P]':'PAUSE [P]','#e0fbfc'],['RESTART [R]','#ef476f'],[sound?'SOUND ON':'SOUND OFF','#06d6a0']];
  btns.forEach((b,i)=>{const bx=830+i*0;});
  // scene tabs + buttons row inside header bottom? draw at bottom panel right top
- SCENES.forEach((s,i)=>{const bx=1010+i*46;rr(bx,648,40,30,9);x.fillStyle=i===scene?'#ffd60a':'rgba(255,255,255,.14)';x.fill();txt(String(i+1),bx+20,664,16,i===scene?'#7f1d1d':'#fff','center',900);});
- btns.forEach((b,i)=>{const bx=830+i*86;if(i>1)return;rr(bx,648,80,30,9);x.fillStyle=b[1];x.fill();txt(b[0].split(' [')[0],bx+40,664,12,'#102a43','center',900);});
+ btns.forEach((b,i)=>{const bx=1072+i*86;if(i>1)return;rr(bx,648,80,30,9);x.fillStyle=b[1];x.fill();txt(b[0].split(' [')[0],bx+40,664,12,'#102a43','center',900);});
  if(paused||won){x.fillStyle='rgba(8,15,30,.72)';x.fillRect(0,0,W,H);
   rr(390,250,500,300,24);x.fillStyle='#fff8e7';x.fill();
-  txt(won?'★ SCENE COMPLETE ★':'PAUSED',640,320,40,'#264653','center',900);
+  txt(won?'★ CASE SOLVED · STAMPED ★':'PAUSED',640,320,40,'#264653','center',900);
   txt(won?('Score '+score+' · '+Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+' left · accuracy '+acc+'%'):'Take a breath — the twins wait.',640,372,19,'#5d4037','center',700);
   txt(won?'Press 1-5 for another scene · R to replay':'Press P to resume',640,430,17,'#e4572e','center',800);}
 }
@@ -177,30 +187,30 @@ let AC=null;function beep(f,d=.12){if(!sound)return;try{AC=AC||new(window.AudioC
 function pick(mx,my){
  if(paused||won)return;
  const side=mx<PX[1]?0:1;if(my<PY||my>PY+PH||mx<PX[side]||mx>PX[side]+PW)return;
- const lx=mx-PX[side],ly=my-PY;clicks++;
- const d=DIFFS.find(v=>!found.has(v.id)&&Math.hypot(v.x-lx,v.y-ly)<=v.r+8);
+ const lx=mx-PX[side],ly=my-PY;const already=active().find(v=>found.has(v.id)&&Math.hypot(v.x-lx,v.y-ly)<=v.r+18);if(already){toast='Already found: '+already.label+' — fair tap, no penalty.';return;}clicks++;
+ const d=active().find(v=>!found.has(v.id)&&Math.hypot(v.x-lx,v.y-ly)<=v.r+18);
  if(d){found.add(d.id);combo++;const pts=150+combo*50;score+=pts;flash={x:mx,y:my,ok:true};beep(660+combo*60,.15);
-  toast='Found: '+d.label+'  +'+pts+'  ·  combo x'+combo+'  —  '+(DIFFS.length-found.size)+' still hiding';
-  if(found.size===DIFFS.length){won=true;score+=Math.floor(time)*5;toast='All 9 found! Time bonus added.';beep(990,.3);}}
- else{misses++;combo=0;time=Math.max(0,time-5);shake=.35;flash={x:mx,y:my,ok:false};beep(160,.18);toast='Not there — minus 5 seconds. Combo reset.';}
+  toast='Found: '+d.label+'  +'+pts+'  ·  combo x'+combo+'  —  '+(diffCount-found.size)+' still hiding';for(let i=0;i<26;i++)particles.push({x:mx,y:my,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,life:1});
+  if(found.size===diffCount){won=true;if(!relax)score+=Math.floor(time)*5;stars[scene]=Math.max(stars[scene],misses===0?3:misses<=2?2:1);fragments=Math.min(5,stars.filter(v=>v>0).length);toast='Case solved! Stamp + fragment earned.';beep(990,.3);}}
+ else{misses++;combo=0;if(!relax)time=Math.max(0,time-5);shake=.35;flash={x:mx,y:my,ok:false};beep(160,.18);toast=relax?'Not there — relax mode, no time penalty.':'Not there — minus 5 seconds. Combo reset.';}
  setTimeout(()=>flash=null,650);
 }
-function reset(sc){scene=sc;found=new Set();score=0;combo=0;time=180;hints=3;misses=0;clicks=0;paused=false;won=false;hintId=null;toast=SCENES[sc].name+' — 9 differences hide here. Click either twin.';}
+function reset(sc){scene=sc;found=new Set();score=0;combo=0;time=180;hints=3;misses=0;clicks=0;paused=false;won=false;hintId=null;toast='Case '+(sc+1)+': '+SCENES[sc].name+' — '+diffCount+' differences. Click either twin.';}
 cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
  // buttons / tabs
- if(my>648&&my<678){if(mx>1010){reset(Math.min(4,Math.floor((mx-1010)/46)));return;}
-  if(mx>830&&mx<910){useHint();return;}if(mx>916&&mx<996){lens=!lens;return;}}
+ if(my>648&&my<678){if(mx>1072&&mx<1152){useHint();return;}if(mx>1158){lens=!lens;return;}}
+ if(my>668&&my<720&&mx>800){const i=Math.round((mx-830)/88);if(i>=0&&i<5&&Math.abs(mx-(830+i*88))<26){reset(i);return;}}
  pick(mx,my);});
-cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};});
-function useHint(){if(hints<=0||won)return;const rest=DIFFS.filter(d=>!found.has(d.id));if(!rest.length)return;hints--;hintId=rest[0].id;hintT=2.4;score=Math.max(0,score-100);toast='Hint: watch the golden ring — minus 100 points.';beep(880,.12);}
+cv.addEventListener('mousemove',e=>{if(shot)return;const r=cv.getBoundingClientRect();mouse={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};});
+function useHint(){if(hints<=0||won)return;const rest=active().filter(d=>!found.has(d.id));if(!rest.length)return;hints--;hintId=rest[0].id;hintT=2.4;score=Math.max(0,score-100);toast='Hint: watch the golden ring — minus 100 points.';beep(880,.12);}
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  if(k==='h')useHint();else if(k==='l')lens=!lens;else if(k==='p')paused=!paused;else if(k==='r')reset(scene);
- else if(k>='1'&&k<='5')reset(+k-1);
+ else if(k>='1'&&k<='5')reset(+k-1);else if(k==='d'){diffCount=diffCount===5?7:diffCount===7?9:5;reset(scene);}else if(k==='t'){relax=!relax;toast=relax?'Relax mode: no clock pressure.':'Timed mode: wrong taps cost 5 seconds.';}
  else if(k.startsWith('arrow')){e.preventDefault();cross.x+=k==='arrowleft'?-18:k==='arrowright'?18:0;cross.y+=k==='arrowup'?-18:k==='arrowdown'?18:0;}
  else if(k==='enter')pick(cross.x,cross.y);});
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- if(!shot&&!paused&&!won&&time>0)time-=dt;if(shake>0)shake-=dt;if(hintT>0)hintT-=dt;
+ if(!shot&&!paused&&!won&&!relax&&time>0)time-=dt;if(shake>0)shake-=dt;if(hintT>0)hintT-=dt;
  draw();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-window.__game={DIFFS,SCENES,get found(){return found},pick,reset};
+window.__game={DIFFS,SCENES,active,get found(){return found},get diffCount(){return diffCount},get streak(){return streak},pick,reset};
 </script></body></html>
