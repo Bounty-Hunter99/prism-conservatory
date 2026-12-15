@@ -1,37 +1,38 @@
-# Velvet Menagerie — Spot the Difference
+# Coral Observatory — Twin Reef Spot the Difference
 
 [![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Bounty-Hunter99/prism-conservatory/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Bounty-Hunter99/prism-conservatory/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-The keeper swapped the animals at midnight. A complete spot-the-difference
-game in vanilla JavaScript + Canvas: two dense, near-identical midnight-zoo
-pictures side by side, 9 differences per enclosure, gold numbered rings with
-check badges on every find, and a big counter of how many are LEFT. No build
-step, no network, no assets: every scene, animal and sound is drawn or
+The tide swapped twelve things between the SURVEY chart and its MIRAGE twin.
+A complete spot-the-difference game in vanilla JavaScript + Canvas: two dense
+reef pictures, a left dive rail with found counter, hearts, score, combo,
+four modes, three difficulties, twin 1.9x lenses that magnify the same point
+in both charts, a 20-chart reef gallery and medals. No build step, no
+network, no assets: every turtle, octopus, coral and sound is drawn or
 synthesized in code.
 
 ## What's inside
 
-- **24 enclosures, 216 differences, 6 nights**: Fox Hollow, Owl Aviary,
-  Peacock Court, Giraffe Grove, Panda Pagoda and 19 more, each with a
-  resident giant (giraffe, elephant, panda, tiger, zebra, flamingos),
-  a lit ferris wheel and string lights, each with its own palette, gate
-  sign and chapter tab; a level map stamps every solved enclosure with stars.
-- **A dense twin scene**: a scarf-wearing fox, a hatted owl on a branch, a
-  peacock fan, a black cat, crescent moon, clock tower, hanging lanterns and
-  bird cage, telescope, castle silhouette, bunting, shelves of jars and
-  books, mushrooms and a brass key on a cushion.
-- **Readable differences**: crescent moon flipped, gate sign turned to
-  CLOSED, lantern repainted violet, tower clock jumped 3 hours, owl lost its
-  tiny hat, fox scarf turned teal, peacock lost an eye-feather, mushrooms
-  turned blue, brass key vanished.
-- **Systems that price every click**: combo streak, accuracy %, 3-minute
-  clock, wrong clicks cost 5 seconds and reset the streak, hints cost 100
-  points, fair tapping (edge taps count, re-tapping a found diff is never a
-  mistake), sparkle bursts, time bonus and a 3-star finish.
-- Keyboard crosshair (arrows + Enter) plays the whole game without a mouse;
-  pause (P), restart (R), next enclosure (N), map (M), mute (0), synthesized
-  sound.
+- **20 charts, 240 drifts, 4 depths**: Turtle Terrace, Octopus Observatory,
+  Seahorse Shelf, Pearl Grotto, Coral Cathedral and 15 more, each with its
+  own palette; a chart map stamps every solved dive with stars.
+- **4 dive modes**: DRIFT (classic 3:00), SURGE (90-second tide), STILL
+  (no clock, no hearts), ABYSS (2 hearts, expert). **3 difficulties**:
+  Shallow 8, Reef 10, Trench 12 drifts per chart.
+- **A dense twin reef**: giant turtle, capped octopus, seahorse, jellyfish,
+  diver lantern, buoy flag, reef sign, starfish, giant clam and pearl,
+  anchor and chain, crab, treasure chest, coral garden, kelp forest,
+  fish school, observatory domes and a shipwreck.
+- **Readable drifts**: sun turned crescent, flag flipped, octopus cap gone,
+  lantern violet, seahorse backwards, shell stripe missing, sign CLOSED,
+  starfish blue, pearl vanished, chain snapped, crab claw swapped, chest open.
+- **Systems that price every click**: hearts, combo streak with meter,
+  accuracy %, wrong clicks cost 5 seconds and a heart, hints cost 100,
+  fair tapping (edge taps count, re-tapping a found drift is free),
+  sparkle bursts, time bonus and a 3-star finish.
+- Twin lenses follow the pointer in both charts at once; keyboard crosshair
+  (arrows + Enter), hint (H), lens (Z), pause (P), restart (R), next (N),
+  map (M), mute (0), synthesized sound.
 
 Open `game/index.html` in a desktop browser, or `node serve.ts`.

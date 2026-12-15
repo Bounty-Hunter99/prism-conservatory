@@ -8,8 +8,8 @@
 // (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
 // in screenshots/ (the first by name is the cover) and run it.
 //
-// Velvet Menagerie v5 entrypoint: hands in the midnight-zoo twin-picture
-// spot-the-difference game (24 enclosures x 9 = 216 differences, resident giants, ferris wheel, combo, hints, map) from game/.
+// Coral Observatory v6 entrypoint: hands in the twin-reef spot-the-difference
+// game (20 charts x 12 = 240 drifts, 4 dive modes, twin lenses, gallery, medals) from game/.
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
