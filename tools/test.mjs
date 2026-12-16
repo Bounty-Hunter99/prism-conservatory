@@ -10,7 +10,7 @@ for(let i=0;i<diffs.length;i++)for(let j=i+1;j<diffs.length;j++)
 ok((html.match(/\['[A-Z][^']+','#\w+','#\w+','#\w+'\]/g)||[]).length===16,'16 paintings');
 ok(html.includes('192 differences'),'192 swaps claim');
 ok(html.includes('PW=430'),'twin framed panels');
-for(const f of ['LEFT TO SPOT','FINDS FOUND','THE GALLERY','LOUPE ON','COMBO','useHint','accuracy','still hiding','ORIGINAL','PAINTING SOLVED','AMBER FLOATING MARKET','particles','keydown','AudioContext','minus 5 seconds','HINT','CLASSIC','BLITZ','ZEN','EXPERT','Easy 8','Normal 10','Grand 12','MEDALS','pointerdown'])
+for(const f of ['LEFT TO SPOT','FINDS FOUND','THE GALLERY','LOUPE ON','COMBO','useHint','accuracy','still hiding','ORIGINAL','PAINTING SOLVED','JADE MOON MARKET','particles','keydown','AudioContext','minus 5 seconds','HINT','CLASSIC','BLITZ','ZEN','EXPERT','Easy 8','Normal 10','Grand 12','MEDALS','pointerdown'])
   ok(html.toLowerCase().includes(f.toLowerCase()),'feature '+f);
 for(const s of ['1-cover.jpg','2-aviary.jpg','3-court.jpg','4-map.jpg']){
   const p=new URL('../screenshots/'+s,import.meta.url);ok(fs.existsSync(p),'shot '+s);
