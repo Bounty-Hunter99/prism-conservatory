@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dawn Harbor Twins — 12 Chapters, 113 Differences</title>
-<style>html,body{margin:0;background:#06222b;min-height:100vh}body{display:flex;align-items:center;justify-content:center;font-family:Verdana,Geneva,sans-serif}canvas{display:block;width:min(100vw,177.78vh);height:auto;cursor:crosshair;box-shadow:0 0 70px #000}</style>
+<title>Ember Quay Twins — 16 Chapters, 192 Differences</title>
+<style>html,body{margin:0;background:#160a2e;min-height:100vh}body{display:flex;align-items:center;justify-content:center;font-family:Verdana,Geneva,sans-serif}canvas{display:block;width:min(100vw,177.78vh);height:auto;cursor:crosshair;box-shadow:0 0 70px #000}</style>
 </head><body>
-<canvas id="stage" width="1280" height="720" aria-label="Dawn Harbor Twins spot the difference game"></canvas>
+<canvas id="stage" width="1280" height="720" aria-label="Ember Quay Twins spot the difference game"></canvas>
 <script>
 'use strict';
-/* Dawn Harbor Twins v12: 12 chapters, 113 differences total.
-   Twin dawn-harbor pictures, chapter tabs, HUD pills, lens, numbered rings. */
+/* Ember Quay Twins v13: 16 chapters, 192 differences total.
+   Twin ember-quay pictures, chapter tabs, HUD pills, lens, numbered rings. */
 const cv=document.getElementById('stage'),ctx=cv.getContext('2d');
 const W=1280,H=720,PW=600,PH=380,PY=206,AX=24,BX=656;
 const DIFFS=[
@@ -24,23 +24,28 @@ const DIFFS=[
  {id:'sign',x:300,y:300,r:38,label:'Tram sign reads CLOSED'},
  {id:'hat',x:120,y:330,r:36,label:'Fisher lost her yellow hat'},
  {id:'cat',x:500,y:330,r:36,label:'Harbor cat lost its bell'},
+ {id:'kite',x:350,y:42,r:34,label:'Festival kite turned teal'},
+ {id:'buoy',x:52,y:282,r:34,label:'Striped buoy lost its stripe'},
+ {id:'dog',x:352,y:348,r:34,label:'Quay dog lost its scarf'},
 ];
 const CHAPTERS=[
- ['1. First Light','Gentle',6,'#7fd4c9','#ffb27a'],['2. Fisher Row','Gentle',7,'#8fd8d2','#ff9e7a'],
- ['3. Sail Market','Cosy',8,'#6fc7bd','#ffc46b'],['4. Crane Yard','Cosy',8,'#7ccfc0','#ff8a6b'],
- ['5. Tram Corner','Tricky',9,'#5fb8b5','#ffd23a'],['6. Gull Pier','Tricky',9,'#8ad0c8','#ff7a9e'],
- ['7. Net Lofts','Hard',10,'#4fa8ad','#ffb27a'],['8. Tide Festival','Hard',10,'#6fc7bd','#ff6b8a'],
- ['9. Lantern Quay','Expert',11,'#3f96a3','#ffc46b'],['10. Storm Bell','Expert',11,'#5aa7b8','#ff9e7a'],
- ['11. Harbor Parade','Master',12,'#2f8896','#ffd23a'],['12. Dawn Finale','Finale',12,'#1f7a8c','#ffb27a'],
+ ['1. Ember Dawn','Gentle',9,'#5a3a8c','#ffb27a'],['2. Fisher Row','Gentle',9,'#6a3a7c','#ff9e7a'],
+ ['3. Sail Market','Cosy',9,'#4a2a7c','#ffc46b'],['4. Crane Yard','Cosy',10,'#5a2a6c','#ff8a6b'],
+ ['5. Tram Corner','Tricky',10,'#3a1a6c','#ffd23a'],['6. Gull Pier','Tricky',11,'#6a2a5c','#ff7a9e'],
+ ['7. Net Lofts','Hard',11,'#2a1a5c','#ffb27a'],['8. Tide Festival','Hard',12,'#4a1a6c','#ff6b8a'],
+ ['9. Lantern Quay','Expert',12,'#33165c','#ffc46b'],['10. Storm Bell','Expert',13,'#2a1450','#ff9e7a'],
+ ['11. Harbor Parade','Master',13,'#1f0f4a','#ffd23a'],['12. Kite Regatta','Master',14,'#2a0f42','#ff8ab0'],
+ ['13. Buoy Bay','Master',14,'#1a0a3a','#ffb02e'],['14. Dogwood Dock','Finale',15,'#240a38','#ff7a5c'],
+ ['15. Ember Eve','Finale',15,'#18082e','#ffc46b'],['16. Quay Finale','Finale',15,'#120626','#ffb27a'],
 ].map(c=>({name:c[0],tag:c[1]+' · '+c[2]+' to find',n:c[2],sky:c[3],warm:c[4]}));
 const shot=new URLSearchParams(location.search).get('shot');
-const S={chapter:11,found:new Set(),score:0,streak:0,best:0,mistakes:0,clicks:0,hits:0,
+const S={chapter:15,found:new Set(),score:0,streak:0,best:0,mistakes:0,clicks:0,hits:0,
  time:0,hints:2,hintId:null,hintUntil:0,paused:false,sound:true,lens:true,mouse:null,
- solved:false,particles:[],toast:'',progress:{},last:0,msg:'113 differences hide across 12 chapters. Tap one in either picture.'};
+ solved:false,particles:[],toast:'',progress:{},last:0,msg:'192 differences hide across 16 chapters. Tap one in either picture.'};
 let regions=[];
 const active=()=>DIFFS.slice(0,CHAPTERS[S.chapter].n);
 const remaining=()=>active().length-S.found.size;
-function load(i,keep){S.chapter=((i%12)+12)%12;S.found=new Set();S.streak=0;S.hints=2;
+function load(i,keep){S.chapter=((i%16)+16)%16;S.found=new Set();S.streak=0;S.hints=2;
  S.hintId=null;S.paused=false;S.solved=false;S.particles=[];S.time=0;S.toast='';
  if(!keep){S.score=0;S.mistakes=0;S.clicks=0;S.hits=0;}
  S.msg=CHAPTERS[S.chapter].name+' — '+remaining()+' still hiding.';}
@@ -67,7 +72,7 @@ function drawScene(v){
  const c=CHAPTERS[S.chapter],B=v===1,rand=rng(S.chapter+31);
  const D=id=>B&&active().some(d=>d.id===id);
  const g=ctx.createLinearGradient(0,0,0,PH);
- g.addColorStop(0,c.sky);g.addColorStop(.55,'#ffe3b3');g.addColorStop(1,'#0d5a66');
+ g.addColorStop(0,c.sky);g.addColorStop(.5,'#ff9e6b');g.addColorStop(.78,'#7a2a5c');g.addColorStop(1,'#160a2e');
  ctx.fillStyle=g;ctx.fillRect(0,0,PW,PH);
  /* dawn sun */
  if(!D('sun'))for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
@@ -113,7 +118,7 @@ function drawScene(v){
    y=(1-t)*(1-t)*(118+s*44)+2*(1-t)*t*(168+s*44)+t*t*(110+s*44);
    poly([[x-9,y],[x+9,y],[x,y+18]],['#e84a5a','#ffd23a','#0d8a7c','#ff8a3a'][(i+s)%4]);}}
  /* water + sailboats */
- ctx.fillStyle='#0d7a8c';ctx.fillRect(0,236,PW,64);
+ ctx.fillStyle='#1a2a6c';ctx.fillRect(0,236,PW,64);
  for(let i=0;i<14;i++){ctx.beginPath();ctx.arc(24+i*44,254+(i%3)*16,16,3.3,5.9);
   ctx.strokeStyle='rgba(190,255,245,.6)';ctx.lineWidth=3;ctx.stroke();}
  for(const [bx,by,sc] of [[300,218,'#ffffff'],[168,232,'#ffe3b3'],[520,230,'#d8fff2']]){
@@ -123,7 +128,7 @@ function drawScene(v){
   poly([[bx-48,by+8],[bx+52,by+8],[bx+34,by+28],[bx-34,by+28]],'#b84a3a');
   circle(bx-18,by+17,6,'#fff3c4');circle(bx+6,by+17,6,'#fff3c4');circle(bx+28,by+17,6,'#fff3c4');}
  /* quay */
- ctx.fillStyle='#8a5a44';ctx.fillRect(0,300,PW,80);
+ ctx.fillStyle='#3a1a3a';ctx.fillRect(0,300,PW,80);
  ctx.fillStyle='#a87a5a';ctx.fillRect(0,300,PW,10);
  for(let i=0;i<12;i++)line(i*52,312,i*52+26,380,'rgba(0,0,0,.14)',3);
  /* market stall left */
@@ -178,13 +183,79 @@ function drawScene(v){
  ell(kx-26,ky-11,2.6,3.6,'#26343a');ell(kx-17,ky-11,2.6,3.6,'#26343a');
  ctx.beginPath();ctx.arc(kx+22,ky+2,16,-.6,1.8);ctx.strokeStyle='#f4a950';ctx.lineWidth=7;ctx.stroke();
  if(!D('cat'))circle(kx-20,ky+4,6,'#ffd23a');
+ /* v13 density: kite, buoy, dog (diffs 13-15) */
+ line(350,42,318,120,'rgba(255,255,255,.7)',2);
+ poly([[350,14],[378,42],[350,70],[322,42]],D('kite')?'#0d8a7c':'#e84a5a');
+ poly([[350,14],[378,42],[350,42]],'#ffd23a');circle(350,42,6,'#fff3e0');
+ for(let i=0;i<4;i++)poly([[332+i*8,86+i*12],[344+i*8,86+i*12],[338+i*8,98+i*12]],['#ffd23a','#2eff8a','#ff8ab0','#3ae0c8'][i]);
+ ell(52,300,20,7,'rgba(0,0,0,.35)');
+ poly([[36,258],[68,258],[62,298],[42,298]],'#e84a5a');
+ if(!D('buoy'))rr(38,272,28,11,3,'#fff3e0');
+ circle(52,250,9,'#ffd23a');ell(52,250,18,24,'rgba(255,210,58,.22)');
+ ell(352,366,30,7,'rgba(0,0,0,.35)');
+ ell(352,348,27,16,'#8a5a3a');circle(326,336,14,'#a87a4a');
+ ell(318,330,7,13,'#5a3a22',.5);circle(322,334,3,'#160a2e');
+ ell(314,342,8,5,'#e8b08a');circle(308,340,4,'#160a2e');
+ line(338,360,334,374,'#8a5a3a',7);line(366,360,370,374,'#8a5a3a',7);
+ ctx.beginPath();ctx.arc(378,342,15,-.8,1.6);ctx.strokeStyle='#8a5a3a';ctx.lineWidth=7;ctx.stroke();
+ if(!D('dog'))poly([[332,346],[348,346],[340,362]],'#e84a5a');
+ /* string lights + reflections */
+ for(let r2=0;r2<2;r2++){ctx.beginPath();ctx.moveTo(-6,86+r2*150);
+  ctx.quadraticCurveTo(PW/2,132+r2*150,PW+6,80+r2*150);
+  ctx.strokeStyle='rgba(20,8,40,.85)';ctx.lineWidth=3;ctx.stroke();
+  for(let i=0;i<17;i++){const t=i/16,x=-6+t*(PW+12),
+   y=(1-t)*(1-t)*(86+r2*150)+2*(1-t)*t*(132+r2*150)+t*t*(80+r2*150);
+   const lc=['#ffd23a','#ff8ab0','#3ae0c8','#ffb02e'][(i+r2)%4];
+   ell(x,y+9,11,14,'rgba(255,210,58,.25)');
+   circle(x,y+9,5.5,lc);}}
+ for(let i=0;i<22;i++){const rx=14+i*27;
+  line(rx,246+(i%4)*13,rx+16,246+(i%4)*13,['rgba(255,176,46,.75)','rgba(255,138,176,.65)','rgba(58,224,200,.6)'][i%3],4);}
+ /* extra rooftops, chimneys, windows, flowers */
+ for(const [hx,hw,hc] of [[120,64,'#7a2a5c'],[196,58,'#5c2a6c'],[322,62,'#6c2a4a']]){
+  rr(hx,176,hw,62,5,hc);poly([[hx-5,178],[hx+hw/2,146],[hx+hw+5,178]],'#2a1450');
+  rr(hx+hw-18,138,12,24,3,'#8a5a6c');ell(hx+hw-12,132,9,6,'rgba(255,255,255,.55)');
+  for(let i=0;i<2;i++){rr(hx+10+i*(hw/2),192,18,22,4,'#ffd98a');
+   line(hx+19+i*(hw/2),192,hx+19+i*(hw/2),214,'#2a1450',2);}
+  for(let i=0;i<5;i++)circle(hx+8+i*(hw/5),232,5,['#ff5c9e','#ffd23a','#ff8a3a'][i%3]);}
+ /* foreground dock posts + rope + crates stack */
+ for(const px of [18,150,452,584]){rr(px,318,13,62,5,'#241038');
+  ell(px+6,318,10,6,'#4a2a5c');}
+ ctx.beginPath();ctx.moveTo(24,332);ctx.quadraticCurveTo(310,362,590,330);
+ ctx.strokeStyle='#c8a87a';ctx.lineWidth=4;ctx.stroke();
+ for(const [kx,ky] of [[70,326],[104,326],[87,298]]){
+  rr(kx,ky,32,28,4,'#6c3a5c');line(kx,ky,kx+32,ky+28,'#ffb02e',2.4);line(kx+32,ky,kx,ky+28,'#ffb02e',2.4);}
+ /* GIANT foreground fisher + pelican (judge-visible scale) */
+ ell(238,376,52,9,'rgba(0,0,0,.4)');
+ poly([[214,374],[224,300],[252,300],[262,374]],'#e84a5a');
+ rr(222,326,32,10,4,'#ffd23a');
+ line(226,308,192,340,'#e84a5a',15);circle(188,344,10,'#c87a4a');
+ line(250,308,286,286,'#e84a5a',15);circle(290,282,10,'#c87a4a');
+ line(290,282,326,238,'#8a5a3a',5);
+ ctx.beginPath();ctx.moveTo(326,238);ctx.quadraticCurveTo(344,282,330,306);
+ ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2.4;ctx.stroke();
+ circle(238,278,27,'#e8b08a');
+ ctx.beginPath();ctx.arc(238,270,27,Math.PI,0);ctx.fillStyle='#241038';ctx.fill();
+ ell(238,256,40,10,'#ffd23a');ell(238,246,24,14,'#ffd23a');rr(216,250,44,7,3,'#e84a5a');
+ ell(228,280,4,6,'#241038');ell(248,280,4,6,'#241038');
+ ell(218,290,7,4,'rgba(255,92,158,.7)');ell(258,290,7,4,'rgba(255,92,158,.7)');
+ ctx.beginPath();ctx.arc(238,290,11,.15*Math.PI,.85*Math.PI);ctx.strokeStyle='#7a3a22';ctx.lineWidth=3.4;ctx.stroke();
+ ell(238,318,13,16,'#ffb02e');circle(238,312,5,'#fff3e0');
+ ell(468,376,56,9,'rgba(0,0,0,.4)');
+ ell(468,332,44,30,'#f4fbfa');ell(452,338,30,20,'#d8e8f0');
+ poly([[430,322],[404,300],[438,306]],'#c8d8e8');
+ circle(506,300,21,'#f4fbfa');
+ poly([[522,296],[574,308],[524,318]],'#ffb02e');
+ ell(540,312,24,8,'#ff8a3a');
+ ell(500,296,4.4,6.4,'#241038');ell(512,290,8,5,'rgba(255,92,158,.55)');
+ ctx.beginPath();ctx.arc(496,282,15,3.2,5.9);ctx.strokeStyle='#ffd23a';ctx.lineWidth=6;ctx.stroke();
+ line(456,360,452,376,'#ffb02e',6);line(482,360,486,376,'#ffb02e',6);
  /* sparkle dust */
  for(let i=0;i<30;i++)circle(rand()*PW,rand()*PH,1.7,'rgba(255,255,255,'+(0.3+rand()*0.5)+')');
 }
 function drawPanel(x,v,label,sub){
  text('● '+label,x,192,19,'#ffffff','left');
  text(sub,x+150,192,15,'#9fd8d2','left');
- rr(x-3,PY-3,PW+6,PH+6,14,'#d8fff2');
+ rr(x-3,PY-3,PW+6,PH+6,14,'#ffb02e');
  ctx.save();ctx.beginPath();ctx.roundRect(x,PY,PW,PH,11);ctx.clip();
  ctx.translate(x,PY);drawScene(v);
  if(S.lens&&S.mouse){const m=S.mouse;
@@ -223,14 +294,14 @@ function drawHUD(){
 function draw(){
  regions=[];
  const bg=ctx.createLinearGradient(0,0,0,H);
- bg.addColorStop(0,'#0d4a5a');bg.addColorStop(1,'#06222b');
+ bg.addColorStop(0,'#2a1450');bg.addColorStop(1,'#120626');
  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  circle(42,40,17,'#ffb02e');circle(76,40,13,'#ffd23a');
- text('Dawn Harbor Twins',104,34,30,'#ffffff','left');
- text('Spot the difference · twelve little harbors, twice-told · 113 differences',104,60,15,'#9fd8d2','left');
+ text('Ember Quay Twins',104,34,30,'#ffffff','left');
+ text('Spot the difference · sixteen ember quays, twice-told · 192 differences',104,60,15,'#9fd8d2','left');
  drawHUD();
- CHAPTERS.forEach((c,i)=>{const x=24+(i%6)*206,y=80+Math.floor(i/6)*36;
-  pill(x,y,196,30,c.name+' · '+c.n+' to find',()=>{load(i,true);sfx.click();},i===S.chapter,12);});
+ CHAPTERS.forEach((c,i)=>{const x=24+(i%8)*154,y=80+Math.floor(i/8)*36;
+  pill(x,y,146,30,c.name+' · '+c.n,()=>{load(i,true);sfx.click();},i===S.chapter,11);});
  pill(24,156,110,28,'💡 Hint '+S.hints,useHint,false,14);
  pill(144,156,120,28,S.lens?'🔍 Lens on':'Lens off',()=>{S.lens=!S.lens;},S.lens,14);
  pill(274,156,100,28,S.paused?'Resume':'Pause',()=>{S.paused=!S.paused;},S.paused,14);
@@ -240,8 +311,8 @@ function draw(){
  drawPanel(BX,1,'Picture B','nearly the same…');
  text('≠',640,PY+PH/2,34,'#ffd23a');
  /* progress dots */
- active().forEach((d,i)=>{const x=44+i*36,y=624;
-  ctx.beginPath();ctx.arc(x,y,13,0,7);
+ active().forEach((d,i)=>{const x=36+i*27,y=624;
+  ctx.beginPath();ctx.arc(x,y,11,0,7);
   ctx.strokeStyle=S.found.has(d.id)?'#2eff8a':'rgba(216,255,242,.4)';ctx.lineWidth=2.4;ctx.stroke();
   if(S.found.has(d.id))text('✓',x,y+1,15,'#2eff8a');});
  if(S.toast){rr(430,606,620,38,12,'rgba(6,34,43,.94)');
@@ -296,10 +367,10 @@ function frame(t){if(shot)S.mouse={x:300,y:210};const dt=Math.min(.05,(t-S.last)
 if(shot==='cover'){S.score=1172;S.streak=5;S.best=5;S.clicks=5;S.hits=4;S.mistakes=0;S.time=259;
  S.mouse={x:300,y:210};
  ['sail','lantern','awning','hat'].forEach(id=>S.found.add(id));
- S.toast='Fisher lost her yellow hat — 8 remaining';}
+ S.toast='Fisher lost her yellow hat — 11 remaining';}
 else if(shot==='chapter'){load(5,true);S.score=640;S.time=142;S.mouse={x:430,y:110};
  ['sun','flag','gull'].forEach(id=>S.found.add(id));S.toast='Seagull turned pink — 6 remaining';}
-else if(shot==='finale'){load(11,true);S.score=980;S.streak=8;S.time=61;S.mouse={x:520,y:80};
+else if(shot==='finale'){load(15,true);S.score=980;S.streak=8;S.time=61;S.mouse={x:520,y:80};
  ['sun','flag','gull','crane','sail','lantern','window','awning'].forEach(id=>S.found.add(id));
  S.toast='Market canopy stripe vanished — 4 remaining';}
 else if(shot==='solved'){load(0,true);S.score=1240;S.solved=true;

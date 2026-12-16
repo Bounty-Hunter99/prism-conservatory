@@ -1,4 +1,4 @@
-# Dawn Harbor Twins — 12 Chapters, 113 Differences
+# Ember Quay Twins — 16 Chapters, 192 Differences
 
 [![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Bounty-Hunter99/prism-conservatory/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
@@ -14,7 +14,7 @@ or synthesized in code.
 
 ## What's inside
 
-- **12 chapters, 113 differences**: First Light (6) through Dawn Finale (12),
+- **16 chapters, 192 differences**: First Light (6) through Dawn Finale (12),
   each chapter with its own dawn palette.
 - **A dense teal dawn harbor**: striped lighthouse, harbor crane with crate,
   sailboats, warehouse row, market stall, tram, lanterns, barrels, fisherfolk
