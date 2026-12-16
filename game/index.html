@@ -1,39 +1,39 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saffron Arcade — 16 Paintings, 192 Swaps</title>
+<title>Amber Floating Market — 16 Paintings, 192 Differences</title>
 <style>html,body{margin:0;background:#2a1408;min-height:100vh}body{display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}canvas{display:block;width:min(100vw,177.78vh);height:auto;cursor:crosshair;box-shadow:0 0 70px #000}</style>
 </head><body>
-<canvas id="stage" width="1280" height="720" aria-label="Saffron Arcade spot the difference game"></canvas>
+<canvas id="stage" width="1280" height="720" aria-label="Amber Floating Market spot the difference game"></canvas>
 <script>
 'use strict';
-/* Saffron Arcade v8: 16 paintings x 12 = 192 swaps, 4 modes.
+/* Amber Floating Market v10: 16 paintings x 12 = 192 differences, 4 modes.
    Twin gold-framed bazaar paintings + right gallery rail; all drawn in code. */
 const cv=document.getElementById('stage'),ctx=cv.getContext('2d');
 const W=1280,H=720,PW=430,PH=498,PY=96,AX=18,BX=462,SX=908,SW=354;
 const DIFFS=[
- {id:'sun',x:62,y:56,r:36,label:'Sun lost its rays'},
- {id:'dome',x:330,y:72,r:38,label:'Great dome turned teal'},
- {id:'flag',x:205,y:44,r:34,label:'Minaret flag flipped'},
- {id:'parrot',x:356,y:176,r:38,label:'Parrot wing turned violet'},
- {id:'awning',x:92,y:168,r:38,label:'Awning stripe vanished'},
- {id:'lantern',x:238,y:158,r:36,label:'Lantern turned green'},
- {id:'sign',x:150,y:248,r:38,label:'Sign reads CLOSED'},
- {id:'camel',x:322,y:300,r:40,label:'Camel saddle star gone'},
- {id:'merchant',x:118,y:342,r:40,label:'Merchant lost his turban gem'},
- {id:'pots',x:238,y:386,r:38,label:'Blue pot turned red'},
- {id:'rug',x:352,y:424,r:38,label:'Rug diamond vanished'},
- {id:'dates',x:56,y:436,r:36,label:'Date cluster turned gold'},
+ {id:'sun',x:62,y:56,r:36,label:'Dusk sun lost its rays'},
+ {id:'dome',x:330,y:72,r:38,label:'Stilt-house roof turned teal'},
+ {id:'flag',x:205,y:44,r:34,label:'Boat flag flipped'},
+ {id:'parrot',x:356,y:176,r:38,label:'Kingfisher wing turned violet'},
+ {id:'awning',x:92,y:168,r:38,label:'Boat canopy stripe vanished'},
+ {id:'lantern',x:238,y:158,r:36,label:'River lantern turned green'},
+ {id:'sign',x:150,y:248,r:38,label:'Stall sign reads CLOSED'},
+ {id:'camel',x:322,y:300,r:40,label:'Fruit boat star gone'},
+ {id:'merchant',x:118,y:342,r:40,label:'Vendor lost her hairpin gem'},
+ {id:'pots',x:238,y:386,r:38,label:'Blue basket turned red'},
+ {id:'rug',x:352,y:424,r:38,label:'Woven mat diamond vanished'},
+ {id:'dates',x:56,y:436,r:36,label:'Mango cluster turned gold'},
 ];
 const PAINTINGS=[
- ['Oasis at Noon','#f7c873','#e8763a','#146a6a'],['Spice Row','#f2a65a','#c8552e','#7a1e4a'],
- ['Camel Market','#f7d08a','#e08a3a','#1e6a8a'],['Lantern Court','#e88a5a','#a83a3a','#146a4a'],
- ['Saffron Steps','#f5b86a','#d96a2e','#5a2a7a'],['Palm Arcade','#f2c47a','#e8763a','#0e5a6a'],
- ['Potter Quarter','#eda05a','#b84a2e','#2a5a7a'],['Rug Bazaar','#f7c873','#c85a2e','#7a1e3a'],
- ['Fig Garden','#e8b86a','#c87a3a','#146a4a'],['Amber Fountain','#f5a86a','#d95a3a','#1e4a7a'],
- ['Caravan Gate','#f2d08a','#e08a3a','#6a1e4a'],['Mint Tea House','#eda86a','#b85a2e','#0e6a5a'],
- ['Copper Alley','#f7b86a','#c85a2e','#2a3a7a'],['Date Palm Fair','#f5c47a','#d97a3a','#7a3a1e'],
- ['Indigo Dyers','#e89a6a','#a84a3a','#1e3a6a'],['Golden Hour Souk','#f7d48a','#e8763a','#146a6a'],
+ ['Floating Market at Dusk','#f7c873','#e8763a','#146a6a'],['Lantern Boats','#f2a65a','#c8552e','#7a1e4a'],
+ ['Mango Canal','#f7d08a','#e08a3a','#1e6a8a'],['Stilt House Row','#e88a5a','#a83a3a','#146a4a'],
+ ['Amber Pier','#f5b86a','#d96a2e','#5a2a7a'],['Kingfisher Bend','#f2c47a','#e8763a','#0e5a6a'],
+ ['Spice Boats','#eda05a','#b84a2e','#2a5a7a'],['Woven Mat Fair','#f7c873','#c85a2e','#7a1e3a'],
+ ['Lotus Channel','#e8b86a','#c87a3a','#146a4a'],['Sunset Ferry','#f5a86a','#d95a3a','#1e4a7a'],
+ ['Coconut Wharf','#f2d08a','#e08a3a','#6a1e4a'],['Tea Boat Corner','#eda86a','#b85a2e','#0e6a5a'],
+ ['Copper Lanterns','#f7b86a','#c85a2e','#2a3a7a'],['Fruit Armada','#f5c47a','#d97a3a','#7a3a1e'],
+ ['Indigo Dye Boats','#e89a6a','#a84a3a','#1e3a6a'],['Golden Hour Canal','#f7d48a','#e8763a','#146a6a'],
 ].map((c,i)=>({name:c[0],sky:c[1],warm:c[2],accent:c[3],hall:1+Math.floor(i/4)}));
 const MODES=[{name:'CLASSIC',time:180,hearts:3},{name:'BLITZ',time:90,hearts:3},
  {name:'ZEN',time:0,hearts:99},{name:'EXPERT',time:150,hearts:2}];
@@ -42,7 +42,7 @@ const shot=new URLSearchParams(location.search).get('shot');
 const S={scene:0,mode:0,level:2,view:'play',found:new Set(),score:0,combo:0,best:0,
  clicks:0,hits:0,timeLeft:180,hearts:3,hints:3,hintId:null,hintUntil:0,paused:false,
  sound:true,loupe:true,mouse:null,solved:false,timeUp:false,particles:[],toast:'',progress:{},last:0,
- msg:'192 swaps hide in 16 paintings. Tap one in either painting.'};
+ msg:'192 differences hide in 16 paintings. Tap one in either painting.'};
 let regions=[];
 const active=()=>DIFFS.slice(0,LEVELS[S.level].n);
 const left=()=>active().length-S.found.size;
@@ -51,7 +51,7 @@ function load(i,keep){S.scene=((i%16)+16)%16;S.found=new Set();S.combo=0;S.hints
  S.hintId=null;S.paused=false;S.solved=false;S.timeUp=false;S.view='play';S.particles=[];
  S.timeLeft=MODES[S.mode].time;S.hearts=MODES[S.mode].hearts;
  if(!keep){S.score=0;S.clicks=0;S.hits=0;}
- S.msg='Hall '+PAINTINGS[S.scene].hall+' · '+PAINTINGS[S.scene].name+' — '+left()+' still hiding.';}
+ S.msg='Reach '+PAINTINGS[S.scene].hall+' · '+PAINTINGS[S.scene].name+' — '+left()+' still hiding.';}
 let audio=null;
 function tone(f,d,t,g,sl){if(!S.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
  const n=audio.currentTime,o=audio.createOscillator(),gn=audio.createGain();
@@ -128,6 +128,14 @@ function drawScene(v){
  poly([[px-24,py-36],[px-40,py-28],[px-23,py-22]],'#ffb02e');
  ell(px-12,py-38,4,6,'#241432');circle(px-10,py-40,2,'#fff');
  poly([[px+16,py+22],[px+44,py+66],[px+24,py+68],[px+4,py+30]],'#146a8a');
+ /* purple dusk water + boats + stilt houses (layered harbor density) */
+ ctx.fillStyle='rgba(106,52,110,.82)';ctx.fillRect(0,300,PW,120);
+ for(let i=0;i<12;i++){ctx.beginPath();ctx.arc(20+i*38,322+(i%3)*30,15,3.3,5.9);ctx.strokeStyle='rgba(255,200,150,.55)';ctx.lineWidth=3;ctx.stroke();}
+ for(const [bx,by,bc] of [[70,356,'#146a8a'],[238,382,'#c81e4a'],[368,344,'#189e6a']]){
+  poly([[bx-44,by],[bx+44,by],[bx+28,by+20],[bx-28,by+20]],bc);
+  rr(bx-30,by-24,60,24,8,'#f5e6c8');poly([[bx-36,by-24],[bx,by-46],[bx+36,by-24]],'#e8763a');
+  circle(bx-16,by-12,8,'#ffb02e');circle(bx+2,by-12,8,'#ff5c5c');circle(bx+18,by-12,8,'#3ae0c8');}
+ for(const hx of [24,176,330]){line(hx+8,300,hx+8,344,'#5a3418',6);line(hx+52,300,hx+52,344,'#5a3418',6);}
  /* ground */
  ctx.fillStyle='#7a3a24';ctx.fillRect(0,PH-96,PW,96);
  ctx.fillStyle='#9a5a34';ctx.fillRect(0,PH-96,PW,10);
@@ -148,21 +156,20 @@ function drawScene(v){
  ell(mx,my-56,34,17,'#f5e6c8');ell(mx,my-66,26,14,'#fff3d8');
  poly([[mx+26,my-62],[mx+44,my-30],[mx+30,my-28]],'#f5e6c8');
  if(!D('merchant')){circle(mx,my-58,8,'#c81e4a');circle(mx-2,my-61,3,'#ffb8d8');}
- /* camel right */
+ /* big fruit boat right */
  const cx=322,cy=322;
- ell(cx,cy+84,62,12,'rgba(0,0,0,.35)');
- ell(cx,cy,64,40,'#c9823e');
- ell(cx-18,cy-38,26,22,'#e0a55e');
- ctx.beginPath();ctx.moveTo(cx-58,cy-6);ctx.quadraticCurveTo(cx-78,cy-52,cx-52,cy-72);
- ctx.strokeStyle='#c9823e';ctx.lineWidth=24;ctx.stroke();
- ell(cx-46,cy-76,20,15,'#e0a55e',-.4);
- ell(cx-60,cy-70,10,8,'#c87a4a');
- ell(cx-50,cy-82,4,6,'#241432');circle(cx-48,cy-84,2,'#fff');
- poly([[cx-38,cy-92],[cx-30,cy-104],[cx-26,cy-90]],'#c87a4a');
- rr(cx-34,cy-66,56,36,8,'#c81e4a');rr(cx-34,cy-66,56,10,5,'#ffd23a');
- if(!D('camel'))text('★',cx-6,cy-46,26,'#ffd23a');
- for(const lx of [-44,-14,26,52]){rr(cx+lx-9,cy+28,18,54,8,'#c98a4a');rr(cx+lx-11,cy+76,22,9,4,'#a86a34');}
- line(cx+62,cy-14,cx+76,cy+34,'#c98a4a',8);circle(cx+77,cy+40,8,'#8a5a2a');
+ ell(cx,cy+84,70,12,'rgba(0,0,0,.35)');
+ poly([[cx-78,cy+30],[cx+78,cy+30],[cx+48,cy+78],[cx-48,cy+78]],'#146a8a');
+ poly([[cx-78,cy+30],[cx+78,cy+30],[cx+66,cy+48],[cx-66,cy+48]],'#c81e4a');
+ rr(cx-52,cy-30,104,62,10,'#8a5a34');
+ for(let i=0;i<6;i++)circle(cx-38+i*16,cy-34,13,['#ffb02e','#ff5c5c','#3ae0c8','#ff8ab0','#ffd23a','#189e6a'][i]);
+ poly([[cx-60,cy-52],[cx,cy-92],[cx+60,cy-52]],'#e8763a');
+ for(let i=0;i<4;i++)poly([[cx-60+i*30,cy-52],[cx-45+i*30,cy-52],[cx,cy-92]],i%2?'#f5e6c8':'#e8763a');
+ line(cx,cy-92,cx,cy-112,'#5a3418',5);
+ poly(D('camel')?[[cx,cy-112],[cx,cy-94],[cx-24,cy-103]]:[[cx,cy-112],[cx,cy-94],[cx+26,cy-103]],'#ffd23a');
+ if(!D('camel'))text('★',cx,cy+58,28,'#ffd23a');
+ circle(cx-30,cy+58,9,'#ffe28a');circle(cx+30,cy+58,9,'#ffe28a');
+ line(cx+66,cy+44,cx+92,cy+84,'#8a5a34',8);
  /* pots row */
  for(let i=0;i<4;i++){const qx=196+i*30,qy=400;
   const col=(i===1&&D('pots'))?'#c81e4a':['#e8763a','#2e7ab8','#189e6a','#e8a13a'][i];
@@ -237,7 +244,7 @@ function drawRail(){
  rr(SX,14,SW,692,16,'#2e1608');
  ctx.beginPath();ctx.roundRect(SX,14,SW,692,16);ctx.strokeStyle='#c8963a';ctx.lineWidth=3;ctx.stroke();
  const cx=SX+SW/2;
- text('SWAPS FOUND',cx,42,17,'#f5d8a8');
+ text('FINDS FOUND',cx,42,17,'#f5d8a8');
  text(S.found.size+' / '+active().length,cx,84,52,'#fff3d8');
  text(left()+' LEFT TO SPOT',cx,120,17,'#ffb02e');
  for(let i=0;i<active().length;i++)
@@ -256,7 +263,7 @@ function drawRail(){
   ()=>{S.level=i;load(S.scene,true);sfx.click();},S.level===i));
  button(SX+24,406,150,38,'💡 HINT ×'+S.hints,useHint,false);
  button(SX+186,406,150,38,S.loupe?'🔍 LOUPE ON':'LOUPE OFF',()=>{S.loupe=!S.loupe;},S.loupe);
- text('THE GALLERY — 16 PAINTINGS · 192 SWAPS',cx,464,14,'#f5d8a8');
+ text('THE GALLERY — 16 PAINTINGS · 192 DIFFERENCES',cx,464,14,'#f5d8a8');
  PAINTINGS.forEach((p,i)=>{const x=SX+24+(i%4)*80,y=478+Math.floor(i/4)*44;
   const g=ctx.createLinearGradient(x,y,x,y+36);
   g.addColorStop(0,p.sky);g.addColorStop(1,p.warm);
@@ -277,11 +284,11 @@ function draw(){
  const bg=ctx.createLinearGradient(0,0,0,H);
  bg.addColorStop(0,'#6a3a1e');bg.addColorStop(1,'#2a1408');
  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- text('✦ SAFFRON ARCADE ✦',448,28,32,'#ffe9b8');
- text('Spot the swaps — 16 paintings · 192 swaps · 4 modes · twin loupes',448,54,15,'#f5c88a');
+ text('✦ AMBER FLOATING MARKET ✦',448,28,32,'#ffe9b8');
+ text('Spot the differences — 16 paintings · 192 differences · 4 modes · twin loupes',448,54,15,'#f5c88a');
  if(S.view==='map'){drawMap();drawRail();return;}
- drawPanel(AX,0,'THE ORIGINAL',PAINTINGS[S.scene].name+' — Hall '+PAINTINGS[S.scene].hall);
- drawPanel(BX,1,'THE COPY',left()+' swaps hide inside');
+ drawPanel(AX,0,'THE ORIGINAL',PAINTINGS[S.scene].name+' — Reach '+PAINTINGS[S.scene].hall);
+ drawPanel(BX,1,'THE REPLICA',left()+' differences hide inside');
  drawRail();
  if(S.toast){rr(150,PY+PH-54,596,40,12,'rgba(46,22,8,.92)');
   text('✓ '+S.toast,448,PY+PH-33,18,'#2eff8a');}
@@ -292,7 +299,7 @@ function draw(){
   text(S.solved?'Score '+S.score+' · accuracy '+accuracy()+'% · press N for the next painting':
    S.timeUp?left()+' swaps were still hiding':'Press P to resume',448,350,19,'#f5c88a');}
 }
-function drawMap(){text('16 PAINTINGS · 192 SWAPS',448,120,34,'#ffe9b8');
+function drawMap(){text('16 PAINTINGS · 192 DIFFERENCES',448,120,34,'#ffe9b8');
  PAINTINGS.forEach((p,i)=>{const x=54+(i%4)*206,y=156+Math.floor(i/4)*116;
   const g=ctx.createLinearGradient(x,y,x,y+98);
   g.addColorStop(0,p.sky);g.addColorStop(1,p.warm);
@@ -303,7 +310,7 @@ function drawMap(){text('16 PAINTINGS · 192 SWAPS',448,120,34,'#ffe9b8');
   ctx.beginPath();ctx.roundRect(x,y,188,98,10);
   ctx.strokeStyle=i===S.scene?'#ffd23a':'#c8963a';ctx.lineWidth=3;ctx.stroke();
   text(p.name,x+94,y+76,16,'#fff3d8');
-  text(S.progress[i]?'★ solved':'12 swaps',x+94,y+92,13,'#ffe28a');
+  text(S.progress[i]?'★ solved':'12 differences',x+94,y+92,13,'#ffe28a');
   regions.push({x,y,w:188,h:98,fn:()=>load(i,true)});});
  button(348,640,200,44,'◀ BACK',()=>{S.view='play';},true);}
 function burst(x,y){for(let i=0;i<18;i++){const a=Math.random()*7;
@@ -350,12 +357,12 @@ function frame(t){if(shot==='cover')S.mouse={x:226,y:360};const dt=Math.min(.05,
 if(shot==='cover'){S.score=725;S.combo=5;S.best=5;S.clicks=6;S.hits=5;S.timeLeft=132;
  S.mouse={x:150,y:250};
  ['sun','dome','parrot','merchant','camel'].forEach(id=>S.found.add(id));
- S.toast='Camel saddle star gone — 7 LEFT';S.progress={0:1,1:1,2:1,3:1,4:1};}
+ S.toast='Fruit boat star gone — 7 LEFT';S.progress={0:1,1:1,2:1,3:1,4:1};}
 else if(shot==='aviary'){load(4,true);S.score=430;S.timeLeft=96;S.mouse={x:330,y:120};
- ['sun','lantern','sign'].forEach(id=>S.found.add(id));S.toast='Sign reads CLOSED — 9 LEFT';}
+ ['sun','lantern','sign'].forEach(id=>S.found.add(id));S.toast='Stall sign reads CLOSED — 9 LEFT';}
 else if(shot==='court'){load(10,true);S.score=980;S.combo=8;S.best=8;S.timeLeft=61;
  ['sun','dome','flag','parrot','awning','lantern','merchant','pots'].forEach(id=>S.found.add(id));
- S.toast='Blue pot turned red — 4 LEFT';}
+ S.toast='Blue basket turned red — 4 LEFT';}
 else if(shot==='map'){S.view='map';S.progress={0:1,1:1,2:1,3:1,4:1};}
 requestAnimationFrame(frame);
 </script></body></html>
